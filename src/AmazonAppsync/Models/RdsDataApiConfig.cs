@@ -1,0 +1,41 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonAppsync.Core.Models;
+
+namespace AmazonAppsync.Models;
+
+public record RdsDataApiConfig
+{
+    /// <summary>
+    /// The resource ARN of the RDS cluster.
+    /// </summary>
+    [JsonPropertyName("resourceArn")]
+    public required string ResourceArn
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// The secret's ARN that was obtained from Secrets Manager. A secret consists of secret information, the secret value, plus metadata about the secret. A secret value can be a string or binary. It typically includes the ARN, secret name and description, policies, tags, encryption key from the Key Management Service, and key rotation data.
+    /// </summary>
+    [JsonPropertyName("secretArn")]
+    public required string SecretArn
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// The name of the database in the cluster.
+    /// </summary>
+    [JsonPropertyName("databaseName")]
+    public required string DatabaseName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
